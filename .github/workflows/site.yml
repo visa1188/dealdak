@@ -1,0 +1,72 @@
+# DealDak – cloud autopilot. Runs on GitHub's servers, so it keeps going when the laptop is off.
+#  * every hour at :50 past, 6:50 AM–10:50 PM IST: post the open slot to Telegram (+ Facebook), send alerts
+#  * every push of new deals: post right away if a slot is open
+#  * every run: rebuild dealdak.in and deploy it to GitHub Pages
+name: DealDak autopilot
+
+on:
+  schedule:
+    # GitHub cron is UTC. :20 past each hour from 01:20 to 16:20 UTC = 6:50 AM to 9:50 PM IST,
+    # plus 17:20 UTC = 10:50 PM IST for night catch-up and the daily summary.
+    - cron: "20 1-17 * * *"
+  push:
+    branches: [main]
+    paths: ["data/deals.json", "src/**", "scripts/**", ".github/workflows/site.yml"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (print posts, send nothing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: dealdak-autopilot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Post the open slot (Telegram / Facebook) and send alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL || '@dealdak_in' }}
+          TELEGRAM_ADMIN_CHAT: ${{ secrets.TELEGRAM_ADMIN_CHAT }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python scripts/publish.py ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: Save posting log
+        run: |
+          if [ -n "$(git status --porcelain data/posted.json)" ]; then
+            git config user.name "dealdak-bot"
+            git config user.email "dealdak-bot@users.noreply.github.com"
+            git add data/posted.json
+            git commit -m "posting log $(TZ=Asia/Kolkata date '+%d %b %H:%M')"
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          fi
+
+      - name: Build site
+        run: python scripts/build.py
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

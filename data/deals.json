@@ -1,0 +1,4 @@
+{
+  "_readme": "DealDak deal queue. The deal-finder run ADDS items here; it never edits data/posted.json. One item = one product. slot = morning | lunch | night (the slot it should be posted in, on 'date'). checked_at = when the price was last verified (IST). Links must be official short links: link.amazon / amzn.to (tag dealdak-21) or fktr.in (EarnKaro). Links containing REPLACE are never posted.",
+  "deals": []
+}

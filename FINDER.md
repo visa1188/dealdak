@@ -1,0 +1,25 @@
+# Deal-finder run – new flow (replaces browser posting to Telegram / Facebook)
+
+The hourly scheduled task keeps its slot times, catch-up rule, deal rules, event calendar,
+price checks and link making exactly as in the launch plan. What changes is the **end** of each run.
+
+1. **Is the slot done?** Read `data/posted.json` in the repo (key `YYYY-MM-DD-<slot>`), not
+   Telegram Saved Messages. Also skip if `data/deals.json` already has items for this slot
+   with `checked_at` within the last hour.
+2. **Find + check deals** as today (amazon.in, flipkart.com, Keepa, events, ICYMI reminders).
+3. **Write them to a JSON list** (fields: name, spec, store, category, link, price, mrp,
+   verdict, kind = deal | pick | reminder, event if any, date, slot, checked_at).
+   - Current slot: the normal 3–6 items.
+   - **Backup for the next slot:** 2–3 extra checked items with the next slot's date/slot,
+     so that slot still posts if the laptop is off then. Night run → next morning (11 h old,
+     inside the 14 h limit). Morning run → lunch. Lunch run → night.
+   - Events: night-before item gets `"event": "Kal hai …"`, morning item `"event": "Aaj … hai!"`.
+4. `python3 scripts/add_deals.py new.json`, then commit `data/deals.json` and push to `main`.
+   The push starts the autopilot, which posts to Telegram (and Facebook once its token is set)
+   within ~2 minutes and updates dealdak.in.
+5. **X:** still post one X post per item from the built-in browser (X API costs money).
+   **Facebook:** keep posting from the browser *only until* `FB_PAGE_TOKEN` is set in GitHub.
+6. Night report for Vidya stays the same (WhatsApp roundup, Instagram Story cards).
+
+Never post to Telegram from the browser any more – the bot does it, and posting twice would
+duplicate the channel post.

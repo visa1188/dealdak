@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /status/
+Sitemap: https://dealdak.in/sitemap.xml
