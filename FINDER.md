@@ -10,9 +10,10 @@ price checks and link making exactly as in the launch plan. What changes is the 
 3. **Write them to a JSON list** (fields: name, spec, store, category, link, price, mrp,
    verdict, kind = deal | pick | reminder, event if any, date, slot, checked_at).
    - Current slot: the normal 3–6 items.
-   - **Backup for the next slot:** 2–3 extra checked items with the next slot's date/slot,
-     so that slot still posts if the laptop is off then. Night run → next morning (11 h old,
-     inside the 14 h limit). Morning run → lunch. Lunch run → night.
+   - **Pre-queue the next slot (so posts still go out when the laptop is off):**
+     - **Morning run (7:20 AM):** queue 3–5 checked deals for today's **lunch** slot (5 h old — well within the 14 h limit), since the laptop is usually off on weekday afternoons.
+     - **Lunch run (12:20 PM, mainly weekends):** if lunch already has fresh deals, top up or queue 3–5 deals for tonight's **night** slot.
+     - **Night run (8:20 PM):** queue 3–5 checked deals for tomorrow's **morning** slot (11 h old — inside the 14 h limit).
    - Events: night-before item gets `"event": "Kal hai …"`, morning item `"event": "Aaj … hai!"`.
 4. `python3 scripts/add_deals.py new.json`, then commit `data/deals.json` and push to `main`.
    The push starts the autopilot, which posts to Telegram (and Facebook once its token is set)
