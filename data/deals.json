@@ -1,4 +1,20 @@
 {
   "_readme": "DealDak deal queue. The deal-finder run ADDS items here; it never edits data/posted.json. One item = one product. slot = morning | lunch | night (the slot it should be posted in, on 'date'). checked_at = when the price was last verified (IST). Links must be official short links: link.amazon / amzn.to (tag dealdak-21) or fktr.in (EarnKaro). Links containing REPLACE are never posted.",
-  "deals": []
+  "deals": [
+    {
+      "name": "JBL C100SI Wired In-Ear Headphones with Mic",
+      "spec": "Pure Bass Sound, Red",
+      "store": "Amazon",
+      "category": "Audio",
+      "price": 649,
+      "mrp": 1299,
+      "verdict": "50% off on Amazon's Choice wired earphones (4.1★ across 2L+ ratings) — solid budget pick.",
+      "link": "https://www.amazon.in/dp/B01DF26V7A?tag=dealdak-21",
+      "kind": "deal",
+      "date": "2026-12-31",
+      "slot": "morning",
+      "checked_at": "2026-12-31T00:16:00+05:30",
+      "id": "2026-12-31-morning-jbl-c100si-wired-in-ear-headphones-with-mic"
+    }
+  ]
 }
