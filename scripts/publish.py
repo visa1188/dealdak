@@ -21,7 +21,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (CHANNELS, MAX_PRICE_AGE_H, SITE_URL, SLOT_ORDER, SLOTS, current_slot,  # noqa: E402
-                    deals, discount, fmt_dt, fmt_time, link_ok, load, now_ist, parse_ts, rupees, save)
+                    deals, discount, fmt_dt, fmt_time, link_for_channel, link_ok, load, now_ist, parse_ts, rupees, save)
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -95,7 +95,7 @@ def headline(items, slot):
     return f"📮 Aaj ki Deal ki Dak – {SLOTS[slot]['emoji']} {SLOTS[slot]['label']}"
 
 
-def item_lines(i, d, html=True):
+def item_lines(i, d, html=True, channel=None):
     b = (lambda s: f"<b>{esc(s)}</b>") if html else (lambda s: s)
     e = esc if html else (lambda s: s or "")
     title = d["name"] + (f" ({d['spec']})" if d.get("spec") else "")
@@ -108,15 +108,16 @@ def item_lines(i, d, html=True):
         lines.append(f"💰 {b(price)}{e(mrp)}")
     if d.get("verdict"):
         lines.append(f"👉 {e(d['verdict'])}")
-    lines.append(f"🛒 {d['link']}")
+    url = link_for_channel(d["link"], channel) if channel else d["link"]
+    lines.append(f"🛒 {url}")
     return "\n".join(lines)
 
 
-def roundup(items, slot, checked, html=True):
+def roundup(items, slot, checked, html=True, channel=None):
     head = headline(items, slot)
     if not html:
         head = head.replace("<b>", "").replace("</b>", "")
-    body = "\n\n".join(item_lines(i, d, html) for i, d in enumerate(items))
+    body = "\n\n".join(item_lines(i, d, html, channel=channel) for i, d in enumerate(items))
     foot = (f"Prices at time of posting (checked {fmt_dt(checked)}) – they can change.\n"
             f"#ad Affiliate links: we may earn a small commission.\n"
             f"🌐 All deals: {SITE_URL}")
@@ -182,7 +183,7 @@ def run():
                 results = {}
                 if TG_TOKEN or DRY:
                     try:
-                        tg_send(TG_CHANNEL, roundup(items, slot, checked, html=True))
+                        tg_send(TG_CHANNEL, roundup(items, slot, checked, html=True, channel="telegram"))
                         results["telegram"] = "ok"
                     except Exception as e:
                         results["telegram"] = f"failed: {e}"
@@ -192,7 +193,7 @@ def run():
                             changed = True
                 if (FB_PAGE and FB_TOKEN) or DRY:
                     try:
-                        fb_post(roundup(items, slot, checked, html=False))
+                        fb_post(roundup(items, slot, checked, html=False, channel="facebook"))
                         results["facebook"] = "ok"
                     except Exception as e:
                         results["facebook"] = f"failed: {e}"

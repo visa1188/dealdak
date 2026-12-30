@@ -23,3 +23,12 @@ price checks and link making exactly as in the launch plan. What changes is the 
 
 Never post to Telegram from the browser any more – the bot does it, and posting twice would
 duplicate the channel post.
+
+## Amazon Associates Tracking IDs (per channel)
+- Website (`dealdak.in` / default): `dealdak-21`
+- Telegram (`@dealdak_in`): `dealdak-tg-21`
+- Facebook (`facebook.com/dealdak`): `dealdak-fb-21`
+- X (`x.com/dealdak`): `dealdak-x-21`
+- Instagram (`instagram.com/dealdak`): `dealdak-ig-21`
+- WhatsApp Channel: `dealdak-wa-21`
+- YouTube (`@dealdak`): `dealdak-yt-21`

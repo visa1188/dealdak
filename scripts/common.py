@@ -40,9 +40,28 @@ FRESH_HOURS = 48
 # Archive length on the site.
 ARCHIVE_DAYS = 30
 
+# Amazon Associates tracking IDs per channel
+TRACKING_IDS = {
+    "site": "dealdak-21",
+    "telegram": "dealdak-tg-21",
+    "facebook": "dealdak-fb-21",
+    "x": "dealdak-x-21",
+    "instagram": "dealdak-ig-21",
+    "whatsapp": "dealdak-wa-21",
+    "youtube": "dealdak-yt-21",
+}
+
 ALLOWED_LINK = re.compile(
-    r"^https://(link\.amazon/|amzn\.to/|fktr\.in/|(www\.)?amazon\.in/.*[?&]tag=dealdak-21|ekaro\.in/|earnkaro\.com/)"
+    r"^https://(link\.amazon/|amzn\.to/|fktr\.in/|(www\.)?amazon\.in/.*[?&]tag=dealdak(?:-(?:yt|wa|ig|tg|x|fb))?-21(&|$)|ekaro\.in/|earnkaro\.com/)"
 )
+
+
+def link_for_channel(link, channel):
+    """If link is a direct amazon.in URL with a DealDak tag, swap to the channel's tracking ID."""
+    tag = TRACKING_IDS.get(channel)
+    if not tag or not link:
+        return link
+    return re.sub(r"([?&]tag=)dealdak(?:-(?:yt|wa|ig|tg|x|fb))?-21\b", rf"\g<1>{tag}", link)
 
 
 def now_ist():
