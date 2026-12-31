@@ -61,12 +61,18 @@ def tg_send(chat, text):
     return r
 
 
-def fb_post(text):
+def fb_post(text, link=SITE_URL, image=None):
     if DRY or not (FB_PAGE and FB_TOKEN):
-        print(f"--- [facebook page] ---\n{text}\n")
+        extra = f" [image={image}]" if image else f" [link={link}]"
+        print(f"--- [facebook page]{extra} ---\n{text}\n")
         return {"id": "dry"}
-    return http_post(f"https://graph.facebook.com/v21.0/{FB_PAGE}/feed",
-                     {"message": text, "access_token": FB_TOKEN})
+    if image:
+        return http_post(f"https://graph.facebook.com/v21.0/{FB_PAGE}/photos",
+                         {"url": image, "caption": text, "access_token": FB_TOKEN})
+    fields = {"message": text, "access_token": FB_TOKEN}
+    if link:
+        fields["link"] = link
+    return http_post(f"https://graph.facebook.com/v21.0/{FB_PAGE}/feed", fields)
 
 
 def alert(text):
@@ -193,7 +199,9 @@ def run():
                             changed = True
                 if (FB_PAGE and FB_TOKEN) or DRY:
                     try:
-                        fb_post(roundup(items, slot, checked, html=False, channel="facebook"))
+                        img = next((d.get("image") for d in items if d.get("image")), None)
+                        fb_post(roundup(items, slot, checked, html=False, channel="facebook"),
+                                link=SITE_URL, image=img)
                         results["facebook"] = "ok"
                     except Exception as e:
                         results["facebook"] = f"failed: {e}"
