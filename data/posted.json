@@ -8,10 +8,24 @@
         "facebook": "ok"
       },
       "minutes_late": 6
+    },
+    "2026-12-31-night": {
+      "at": "2026-12-31T21:55:05.818194+05:30",
+      "count": 5,
+      "results": {
+        "telegram": "ok",
+        "facebook": "ok"
+      },
+      "minutes_late": 85
     }
   },
   "items": {
-    "2026-12-31-morning-jbl-c100si-wired-in-ear-headphones-with-mic": "2026-12-31T07:36:03.260536+05:30"
+    "2026-12-31-morning-jbl-c100si-wired-in-ear-headphones-with-mic": "2026-12-31T07:36:03.260536+05:30",
+    "2026-12-31-night-lauret-blanc-desk-calendar-2027-b5-size": "2026-12-31T21:55:05.818194+05:30",
+    "2026-12-31-night-boldfit-anti-slip-eva-yoga-mat": "2026-12-31T21:55:05.818194+05:30",
+    "2026-12-31-night-pigeon-amaze-plus-electric-kettle": "2026-12-31T21:55:05.818194+05:30",
+    "2026-12-31-night-logitech-b170-wireless-usb-mouse": "2026-12-31T21:55:05.818194+05:30",
+    "2026-12-31-night-xiaomi-power-bank-4i-20000mah-33w": "2026-12-31T21:55:05.818194+05:30"
   },
   "alerts": {
     "empty-2026-12-30-lunch": "2026-12-30T13:32:09.654545+05:30",
