@@ -6,7 +6,7 @@ price checks and link making exactly as in the launch plan. What changes is the 
 1. **Is the slot done?** Read `data/posted.json` in the repo (key `YYYY-MM-DD-<slot>`), not
    Telegram Saved Messages. Also skip if `data/deals.json` already has items for this slot
    with `checked_at` within the last hour.
-2. **Find + check deals** as today (amazon.in, flipkart.com, Keepa, events, ICYMI reminders).
+2. **Find + check deals (Amazon.in ONLY)** — skip Flipkart / EarnKaro completely (EarnKaro links do not open reliably in apps / fail to track orders). Use `https://www.amazon.in/dp/<ASIN>?tag=dealdak-21` (or official `amzn.to` short links if SiteStripe is signed in). Check price history (Keepa / pricehistoryapp.com) and Amazon ratings.
 3. **Write them to a JSON list** (fields: name, spec, store, category, link, price, mrp,
    verdict, kind = deal | pick | reminder, event if any, date, slot, checked_at).
    - Current slot: the normal 3–6 items.
