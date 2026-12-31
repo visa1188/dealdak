@@ -8,7 +8,8 @@ price checks and link making exactly as in the launch plan. What changes is the 
    with `checked_at` within the last hour.
 2. **Find + check deals (Amazon.in ONLY)** — skip Flipkart / EarnKaro completely (EarnKaro links do not open reliably in apps / fail to track orders). Use `https://www.amazon.in/dp/<ASIN>?tag=dealdak-21` (or official `amzn.to` short links if SiteStripe is signed in). Check price history (Keepa / pricehistoryapp.com) and Amazon ratings.
 3. **Write them to a JSON list** (fields: name, spec, store, category, link, price, mrp,
-   verdict, kind = deal | pick | reminder, event if any, date, slot, checked_at).
+   verdict, image, tags, kind = deal | pick | reminder, event if any, date, slot, checked_at).
+   - Always include the product's main high-res Amazon image URL (`image`, e.g. `https://m.media-amazon.com/images/I/...`) and product-specific/seasonal `tags` so Facebook posts each product individually with its image and custom hashtags (Telegram stays a single slot roundup).
    - Current slot: the normal 3–6 items.
    - **Pre-queue the next slot (so posts still go out when the laptop is off):**
      - **Morning run (7:20 AM):** queue 3–5 checked deals for today's **lunch** slot (5 h old — well within the 14 h limit), since the laptop is usually off on weekday afternoons.

@@ -16,6 +16,7 @@ Usage:
 import json
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -154,6 +155,31 @@ def hashtags(items):
     return " ".join(tags[:7])
 
 
+def fb_item_post(d):
+    title = d["name"] + (f" ({d['spec']})" if d.get("spec") else "")
+    tag = {"reminder": "🔁 ", "pick": "🎁 "}.get(d.get("kind"), "")
+    price = f"₹{rupees(d['price'])}" if d.get("price") else ""
+    off = discount(d)
+    mrp = f" (MRP ₹{rupees(d['mrp'])}, {off}% off)" if off else ""
+    url = link_for_channel(d["link"], "facebook")
+    tags = hashtags([d])
+    lines = []
+    if d.get("event"):
+        lines.append(f"🎉 {d['event']}")
+    lines.append(f"📮 {tag}{title} – {d['store']}")
+    if price:
+        lines.append(f"💰 {price}{mrp}")
+    if d.get("verdict"):
+        lines.append(f"👉 {d['verdict']}")
+    lines.append(f"🛒 {url}")
+    lines.append("")
+    lines.append(f"Prices at time of posting (checked {fmt_dt(parse_ts(d['checked_at']))}) – they can change.")
+    lines.append("#ad Affiliate links: we may earn a small commission.")
+    lines.append(f"🌐 More deals: {SITE_URL} · 📲 Telegram: {CHANNELS['telegram'][1]}")
+    lines.append(tags)
+    return "\n".join(lines)
+
+
 def roundup(items, slot, checked, html=True, channel=None):
     head = headline(items, slot)
     if not html:
@@ -235,15 +261,26 @@ def run():
                             posted["alerts"][f"tgfail-{sk}"] = now.isoformat()
                             changed = True
                 if (FB_PAGE and FB_TOKEN) or DRY:
-                    try:
-                        img = next((d.get("image") for d in items if d.get("image")), None)
-                        fb_post(roundup(items, slot, checked, html=False, channel="facebook"),
-                                link=SITE_URL, image=img)
+                    fb_ok, fb_errs = 0, []
+                    for idx, d in enumerate(items):
+                        try:
+                            img = d.get("image") or None
+                            url = link_for_channel(d["link"], "facebook")
+                            fb_post(fb_item_post(d), link=(None if img else url), image=img)
+                            fb_ok += 1
+                            if not DRY and idx + 1 < len(items):
+                                time.sleep(2)
+                        except Exception as e:
+                            fb_errs.append(f"{d['name']}: {e}")
+                    if fb_ok == len(items):
                         results["facebook"] = "ok"
-                    except Exception as e:
-                        results["facebook"] = f"failed: {e}"
-                        alert(f"⚠️ Facebook post failed for {sk}: {esc(str(e))[:200]}")
-                if any(v == "ok" for v in results.values()):
+                    elif fb_ok > 0:
+                        results["facebook"] = f"partial ({fb_ok}/{len(items)})"
+                        alert(f"⚠️ Facebook partial failure for {sk} ({fb_ok}/{len(items)} posted): {esc('; '.join(fb_errs))[:200]}")
+                    else:
+                        results["facebook"] = f"failed: {'; '.join(fb_errs)}"
+                        alert(f"⚠️ Facebook post failed for {sk}: {esc('; '.join(fb_errs))[:200]}")
+                if any(v == "ok" or str(v).startswith("partial") for v in results.values()):
                     posted["slots"][sk] = {"at": now.isoformat(), "count": len(items), "results": results,
                                            "minutes_late": int((now - datetime_due(today, slot)).total_seconds() // 60)}
                     for d in items:

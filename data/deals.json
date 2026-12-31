@@ -101,6 +101,7 @@
       "mrp": 1095,
       "verdict": "45% off Limited Time Deal & Amazon's Choice (4.4★ across 731 ratings) — complete 2027 planner kit with desk calendar & stand.",
       "link": "https://www.amazon.in/dp/B0FPG1Y83G?tag=dealdak-21",
+      "image": "https://m.media-amazon.com/images/I/81RGDraQRUL._SL1500_.jpg",
       "kind": "deal",
       "event": "Aaj New Year 2027 hai!",
       "tags": [
@@ -122,7 +123,13 @@
       "mrp": 1595,
       "verdict": "56% off Limited Time Deal & Amazon's Choice (4.1★ across 4,152 ratings, 20K+ bought last month) with 2-year Havells guarantee.",
       "link": "https://www.amazon.in/dp/B0GNRN5619?tag=dealdak-21",
+      "image": "https://m.media-amazon.com/images/I/814a5kgKdJL._SL1500_.jpg",
       "kind": "deal",
+      "tags": [
+        "#HappyNewYear",
+        "#2027",
+        "#Havells"
+      ],
       "date": "2027-01-01",
       "slot": "morning",
       "checked_at": "2026-12-31T21:41:00+05:30",
@@ -137,7 +144,13 @@
       "mrp": 4990,
       "verdict": "71% off on Amazon's Choice 16W TWS Bluetooth speaker (4.2★ across 5,180 ratings) with IPX5 splash resistance.",
       "link": "https://www.amazon.in/dp/B0H4VRBSFK?tag=dealdak-21",
+      "image": "https://m.media-amazon.com/images/I/81ImsJlAZDL._SL1500_.jpg",
       "kind": "deal",
+      "tags": [
+        "#HappyNewYear",
+        "#2027",
+        "#boAt"
+      ],
       "date": "2027-01-01",
       "slot": "morning",
       "checked_at": "2026-12-31T21:41:00+05:30",
@@ -152,7 +165,13 @@
       "mrp": 4499,
       "verdict": "37% off Limited Time Deal from Anker Official (4.4★ across 25.7K+ ratings) — compact 22.5W USB-C power bank.",
       "link": "https://www.amazon.in/dp/B0F991GD2F?tag=dealdak-21",
+      "image": "https://m.media-amazon.com/images/I/51M95-LInkL._SL1500_.jpg",
       "kind": "deal",
+      "tags": [
+        "#HappyNewYear",
+        "#2027",
+        "#Anker"
+      ],
       "date": "2027-01-01",
       "slot": "morning",
       "checked_at": "2026-12-31T21:41:00+05:30",
@@ -167,7 +186,13 @@
       "mrp": 2500,
       "verdict": "52% off on 28L office & college backpack (4.3★ across 13.6K+ ratings, 2K+ bought last month) with 1-year global warranty.",
       "link": "https://www.amazon.in/dp/B0BTD4S4XF?tag=dealdak-21",
+      "image": "https://m.media-amazon.com/images/I/51yfw2JIxwL._SL1080_.jpg",
       "kind": "deal",
+      "tags": [
+        "#HappyNewYear",
+        "#2027",
+        "#AmericanTourister"
+      ],
       "date": "2027-01-01",
       "slot": "morning",
       "checked_at": "2026-12-31T21:41:00+05:30",
