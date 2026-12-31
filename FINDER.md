@@ -41,3 +41,7 @@ duplicate the channel post.
 - `Mobiles & Accessories` (phones, chargers, power banks, cases)
 - `Home & Kitchen` (appliances, kitchenware, home essentials)
 - `Everyday Essentials` (daily-use picks, office, travel, lifestyle)
+
+## Relevant Hashtags (include in X, Facebook, Instagram, and Telegram posts)
+- Always include `#DealDak`, `#IndiaDeals`, `#ad`, and the store tag (`#AmazonDeals` / `#FlipkartDeals`).
+- Add 1–2 relevant category tags (`#HealthyBody`, `#HealthyMind`, `#TechDeals`, `#AudioDeals`, `#MobileDeals`, `#HomeDeals`, `#DailyDeals`) plus product/brand tag where helpful (keep total to 5–7 clean tags).

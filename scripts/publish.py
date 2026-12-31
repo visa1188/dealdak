@@ -119,14 +119,44 @@ def item_lines(i, d, html=True, channel=None):
     return "\n".join(lines)
 
 
+CAT_TAGS = {
+    "healthy body": ["#HealthyBody", "#WellnessDeals"],
+    "healthy mind": ["#HealthyMind", "#SelfGrowth"],
+    "tech & audio": ["#TechDeals", "#AudioDeals"],
+    "audio": ["#AudioDeals", "#TechDeals"],
+    "mobiles & accessories": ["#MobileDeals", "#TechDeals"],
+    "mobiles": ["#MobileDeals"],
+    "home & kitchen": ["#HomeDeals", "#KitchenDeals"],
+    "everyday essentials": ["#DailyDeals"],
+    "tv & streaming": ["#TechDeals"],
+}
+
+
+def hashtags(items):
+    tags = ["#DealDak", "#IndiaDeals"]
+    stores = {d.get("store", "").lower() for d in items}
+    if any(s.startswith("amazon") for s in stores):
+        tags.append("#AmazonDeals")
+    if any(s.startswith("flipkart") for s in stores):
+        tags.append("#FlipkartDeals")
+    for d in items:
+        cat = (d.get("category") or "").strip().lower()
+        for t in CAT_TAGS.get(cat, []):
+            if t not in tags:
+                tags.append(t)
+    return " ".join(tags[:7])
+
+
 def roundup(items, slot, checked, html=True, channel=None):
     head = headline(items, slot)
     if not html:
         head = head.replace("<b>", "").replace("</b>", "")
     body = "\n\n".join(item_lines(i, d, html, channel=channel) for i, d in enumerate(items))
+    tags = hashtags(items)
     foot = (f"Prices at time of posting (checked {fmt_dt(checked)}) – they can change.\n"
             f"#ad Affiliate links: we may earn a small commission.\n"
-            f"🌐 All deals: {SITE_URL}")
+            f"🌐 All deals: {SITE_URL}\n"
+            f"{tags}")
     if not html:
         foot += f"\n📲 Telegram: {CHANNELS['telegram'][1]}"
     return f"{'<b>' + head + '</b>' if html else head}\n\n{body}\n\n{foot}"
