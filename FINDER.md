@@ -15,6 +15,7 @@ price checks and link making exactly as in the launch plan. What changes is the 
      - **Lunch run (12:20 PM, mainly weekends):** if lunch already has fresh deals, top up or queue 3–5 deals for tonight's **night** slot.
      - **Night run (8:20 PM):** queue 3–5 checked deals for tomorrow's **morning** slot (11 h old — inside the 14 h limit).
    - Events: night-before item gets `"event": "Kal hai …"`, morning item `"event": "Aaj … hai!"`.
+   - **Seasonal focus (through 10 Jan 2027):** Include a different 2027 daily planner, diary, or desk calendar deal in each day's/slot's picks (under `Healthy Mind` or `Everyday Essentials`), rotating products so we don't repeat the same one.
 4. `python3 scripts/add_deals.py new.json`, then commit `data/deals.json` and push to `main`.
    The push starts the autopilot, which posts to Telegram (and Facebook once its token is set)
    within ~2 minutes and updates dealdak.in.
