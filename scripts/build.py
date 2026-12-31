@@ -204,7 +204,7 @@ def build(preview=False):
 <p>Genuine Amazon &amp; Flipkart price drops, checked against price history. No fake discounts – and we tell you when a deal is only okay.</p>
 <div class="cta">
 <a class="btn primary" href="{CHANNELS['telegram'][1]}">📲 Join on Telegram</a>
-<a class="btn" href="{CHANNELS['whatsapp'][1]}">WhatsApp Channel</a>
+<a class="btn" href="{CHANNELS['facebook'][1]}">Follow on Facebook</a>
 </div>
 </section>
 <section id="deals" aria-labelledby="h-deals">
@@ -301,7 +301,7 @@ def build(preview=False):
 
 def join_block():
     chips = "".join(f'<a{" class=tg" if k == "telegram" else ""} href="{u}">{e(n)}</a>'
-                    for k, (n, u) in CHANNELS.items())
+                    for k, (n, u) in CHANNELS.items() if k != "whatsapp")
     return f"""<section aria-labelledby="h-join"><div class="join">
 <h2 id="h-join">Deals ki dak, ab har jagah!</h2>
 <p class="sub">Turn on notifications on Telegram so loot deals never get missed.</p>
