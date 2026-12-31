@@ -45,4 +45,4 @@ duplicate the channel post.
 
 ## Relevant Hashtags (include in X, Facebook, Instagram, and Telegram posts)
 - Always include `#DealDak`, `#IndiaDeals`, `#ad`, and the store tag (`#AmazonDeals` / `#FlipkartDeals`).
-- Add 1–2 relevant category tags (`#HealthyBody`, `#HealthyMind`, `#TechDeals`, `#AudioDeals`, `#MobileDeals`, `#HomeDeals`, `#DailyDeals`) plus product/brand tag where helpful (keep total to 5–7 clean tags).
+- Add 1–2 relevant category tags (`#HealthyBody`, `#HealthyMind`, `#TechDeals`, `#AudioDeals`, `#MobileDeals`, `#HomeDeals`, `#DailyDeals`) plus seasonal/event or brand tags (e.g. `#HappyNewYear`, `#NewYear2027`, `#2027` for New Year week) — keep total to 5–7 clean tags. You can also pass an optional `"tags": ["#HappyNewYear", "#NewYear2027", "#2027"]` array on any deal in `deals.json` so `publish.py` includes them in Telegram and Facebook posts.

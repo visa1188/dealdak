@@ -103,6 +103,11 @@
       "link": "https://www.amazon.in/dp/B0FPG1Y83G?tag=dealdak-21",
       "kind": "deal",
       "event": "Aaj New Year 2027 hai!",
+      "tags": [
+        "#HappyNewYear",
+        "#NewYear2027",
+        "#2027"
+      ],
       "date": "2027-01-01",
       "slot": "morning",
       "checked_at": "2026-12-31T21:41:00+05:30",

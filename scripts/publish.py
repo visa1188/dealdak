@@ -140,6 +140,13 @@ def hashtags(items):
     if any(s.startswith("flipkart") for s in stores):
         tags.append("#FlipkartDeals")
     for d in items:
+        for raw in d.get("tags") or []:
+            t = raw.strip()
+            if t and not t.startswith("#"):
+                t = "#" + t
+            if t and t not in tags:
+                tags.append(t)
+    for d in items:
         cat = (d.get("category") or "").strip().lower()
         for t in CAT_TAGS.get(cat, []):
             if t not in tags:
