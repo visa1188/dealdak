@@ -40,6 +40,16 @@ FRESH_HOURS = 48
 # Archive length on the site.
 ARCHIVE_DAYS = 30
 
+# Featured homepage categories (deals can also use custom categories)
+CATEGORIES = [
+    "Healthy Body",
+    "Healthy Mind",
+    "Tech & Audio",
+    "Mobiles & Accessories",
+    "Home & Kitchen",
+    "Everyday Essentials",
+]
+
 # Amazon Associates tracking IDs per channel
 TRACKING_IDS = {
     "site": "dealdak-21",

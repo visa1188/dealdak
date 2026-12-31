@@ -15,7 +15,7 @@ from datetime import timedelta
 from html import escape as e
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import (ARCHIVE_DAYS, CHANNELS, FRESH_HOURS, ROOT, SITE_URL, SLOT_ORDER, SLOTS,  # noqa: E402
+from common import (ARCHIVE_DAYS, CATEGORIES, CHANNELS, FRESH_HOURS, ROOT, SITE_URL, SLOT_ORDER, SLOTS,  # noqa: E402
                     deals, discount, fmt_day, fmt_dt, link_ok, load, now_ist, parse_ts, rupees)
 
 OUT = os.path.join(ROOT, "_site")
@@ -28,7 +28,7 @@ DISCLOSURE = ("As an Amazon Associate DealDak earns from qualifying purchases. L
               "other stores are affiliate links via EarnKaro. When you buy through them we may earn a small "
               "commission, at no extra cost to you. #ad")
 
-NAV = [("/", "Deals"), ("/deals/", "Archive"), ("/about/", "How<span class=hide-s> we check</span>"), ("/links/", "Join")]
+NAV = [("/", "Deals"), ("/about/", "How<span class=hide-s> we check</span>"), ("/links/", "Join")]
 
 
 def page(path, title, desc, body, current="/", noindex=False):
@@ -66,7 +66,7 @@ def page(path, title, desc, body, current="/", noindex=False):
 {body}
 </main>
 <footer><div class="wrap">
-<nav aria-label="Footer"><a href="/about/">About &amp; disclosure</a><a href="/links/">All channels</a><a href="/deals/">Archive</a></nav>
+<nav aria-label="Footer"><a href="/about/">About &amp; disclosure</a><a href="/links/">All channels</a></nav>
 <p>{e(DISCLOSURE)}</p>
 <p>Prices and availability change. Always check the final price on the store before you buy. DealDak is not affiliated with Amazon or Flipkart.</p>
 <p>© {now_ist().year} DealDak · dealdak.in · <a href="mailto:dealdak.in@gmail.com">dealdak.in@gmail.com</a></p>
@@ -104,7 +104,8 @@ def card(d, now, old=False):
     if old:
         label = "Check if it's still on"
     rel = 'rel="sponsored nofollow noopener" target="_blank"'
-    return f"""<article class="card{' old' if old else ''}">
+    cat_attr = e((d.get("category") or "Other").strip())
+    return f"""<article class="card{' old' if old else ''}" data-cat="{cat_attr}">
 <div class="meta">{''.join(meta)}</div>
 <h3>{e(d['name'])}</h3>
 {f'<p class="spec">{e(d["spec"])}</p>' if d.get('spec') else ''}
@@ -140,27 +141,61 @@ def build(preview=False):
             shutil.copy(src, OUT)
 
     items = live_items(now, preview)
-    items.sort(key=lambda d: (d["date"], SLOT_ORDER.index(d["slot"]), d["id"]), reverse=True)
-    fresh = [d for d in items if now - parse_ts(d["checked_at"]) <= timedelta(hours=FRESH_HOURS)]
-    archive = [d for d in items if d not in fresh and
-               now - parse_ts(d["checked_at"]) <= timedelta(days=ARCHIVE_DAYS)]
+    items.sort(key=lambda d: (parse_ts(d["checked_at"]), d["date"], SLOT_ORDER.index(d["slot"]), d["id"]), reverse=True)
+    recent = [d for d in items if now - parse_ts(d["checked_at"]) <= timedelta(days=ARCHIVE_DAYS)]
 
     # ---- home ----
-    groups = []
-    seen = []
-    for d in fresh:
-        k = (d["date"], d["slot"])
-        if k not in seen:
-            seen.append(k)
-    for date, slot in seen:
-        ds = [d for d in fresh if (d["date"], d["slot"]) == (date, slot)]
-        when = fmt_day(parse_ts(date + "T00:00:00"))
-        groups.append(f'<h3 class="slot-h">{SLOTS[slot]["emoji"]} {SLOTS[slot]["label"]} deals '
-                      f'<small>{when}</small></h3><div class="grid">'
-                      + "".join(card(d, now) for d in ds) + "</div>")
-    deals_html = "".join(groups) or (
-        '<div class="empty"><b>Fresh deals land here 3 times a day</b> – morning, lunch and night.<br>'
-        f'Get them the moment they drop on <a href="{CHANNELS["telegram"][1]}">Telegram</a>.</div>')
+    cat_counts = {}
+    for d in recent:
+        c = (d.get("category") or "").strip()
+        if c:
+            cat_counts[c] = cat_counts.get(c, 0) + 1
+    cat_list = list(CATEGORIES)
+    for c in cat_counts:
+        if c not in cat_list:
+            cat_list.append(c)
+
+    cat_buttons = [f'<button type="button" class="cat-btn" data-filter="all" aria-pressed="true">All<span class="cnt">({len(recent)})</span></button>']
+    for c in cat_list:
+        cnt = cat_counts.get(c, 0)
+        badge = f'<span class="cnt">({cnt})</span>' if cnt else ""
+        cat_buttons.append(f'<button type="button" class="cat-btn" data-filter="{e(c)}" aria-pressed="false">{e(c)}{badge}</button>')
+    cat_bar = f'<div class="cats" role="group" aria-label="Filter deals by category">{"".join(cat_buttons)}</div>'
+
+    if recent:
+        deals_html = (
+            '<div class="grid" id="deals-grid">'
+            + "".join(card(d, now, old=False) for d in recent)
+            + '</div>'
+            + '<div class="empty" id="cat-empty" hidden>No deals in this category yet — check back soon or tap <b>All</b> to see every deal.</div>'
+        )
+    else:
+        deals_html = (
+            '<div class="empty"><b>Fresh genuine deals land here every day.</b><br>'
+            f'Get them the moment they drop on <a href="{CHANNELS["telegram"][1]}">Telegram</a>.</div>'
+        )
+
+    filter_js = """<script>
+(function(){
+  var btns = document.querySelectorAll('.cat-btn');
+  var cards = document.querySelectorAll('#deals-grid .card');
+  var empty = document.getElementById('cat-empty');
+  if (!btns.length) return;
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-filter');
+      btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var shown = 0;
+      cards.forEach(function(c){
+        var match = (f === 'all' || c.getAttribute('data-cat') === f);
+        c.hidden = !match;
+        if (match) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    });
+  });
+})();
+</script>"""
 
     home = f"""
 <div class="wrap">
@@ -173,32 +208,33 @@ def build(preview=False):
 </div>
 </section>
 <section id="deals" aria-labelledby="h-deals">
-<h2 id="h-deals">Today's <span class="hl">deals</span></h2>
-<p class="sub">Updated every morning (~7:50), lunch (~12:50) and night (~8:50 PM).</p>
+<h2 id="h-deals">Latest <span class="hl">deals</span></h2>
+<p class="sub">Genuine price drops, newest first. Browse by category or scroll through the full feed.</p>
+{cat_bar}
 {deals_html}
-<p style="margin-top:16px"><a href="/deals/">See older deals →</a></p>
 </section>
 <section aria-labelledby="h-how">
 <h2 id="h-how">How we check every <span class="hl">deal</span></h2>
 <p class="sub">The DealDak difference: honest verdicts, not hype.</p>
 <div class="steps">
-<div class="step"><h3>We watch prices</h3><p>Amazon and Flipkart deal pages are scanned three times a day, plus picks for festivals and big days.</p></div>
+<div class="step"><h3>We watch prices</h3><p>Amazon and Flipkart deal pages are scanned daily, plus picks for festivals and big days.</p></div>
 <div class="step"><h3>We check the history</h3><p>A deal makes the cut only if it's near its lowest price of the last 6 months, not just a big "MRP" cut.</p></div>
 <div class="step"><h3>We tell it straight</h3><p>If it was cheaper last month, we say so. Fake discounts never get posted.</p></div>
 </div>
 </section>
 {join_block()}
-</div>"""
+</div>
+{filter_js}"""
     page("/", "DealDak – Daily genuine Amazon & Flipkart deals, checked against price history",
          "Aaj ke deals ki dak! Daily Amazon and Flipkart price drops in India, checked against 6-month price history. No fake discounts.",
          home, "/")
 
-    # ---- archive ----
-    arch = "".join(card(d, now, old=True) for d in archive)
-    page("/deals/", "Past deals – DealDak", "Deals DealDak posted in the last 30 days.",
-         f"""<div class="wrap"><section><h2>Past <span class="hl">deals</span></h2>
-<p class="sub">Deals from the last {ARCHIVE_DAYS} days. Prices change – many of these may have ended, so check the store before you buy.</p>
-{('<div class="grid">' + arch + '</div>') if arch else '<div class="empty">Nothing here yet – older deals move here after 2 days.</div>'}
+    # ---- deals (kept for backward compatibility) ----
+    all_cards = "".join(card(d, now, old=False) for d in recent)
+    page("/deals/", "All deals – DealDak", "Recent deals DealDak posted in the last 30 days.",
+         f"""<div class="wrap"><section><h2>All <span class="hl">deals</span></h2>
+<p class="sub">Deals from the last {ARCHIVE_DAYS} days, newest first. Prices change – check the store before you buy.</p>
+{('<div class="grid">' + all_cards + '</div>') if all_cards else '<div class="empty">Fresh genuine deals land here every day.</div>'}
 </section></div>""", "/deals/")
 
     # ---- links (link-in-bio) ----
@@ -260,7 +296,7 @@ def build(preview=False):
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                 + "".join(f"<url><loc>{SITE_URL}{u}</loc><lastmod>{now.date().isoformat()}</lastmod></url>" for u in urls)
                 + "</urlset>\n")
-    print(f"built {OUT}: {len(fresh)} fresh, {len(archive)} archived")
+    print(f"built {OUT}: {len(recent)} deals on homepage")
 
 
 def join_block():

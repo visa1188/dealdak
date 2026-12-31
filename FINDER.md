@@ -33,3 +33,11 @@ duplicate the channel post.
 - Instagram (`instagram.com/dealdak`): `dealdak-ig-21`
 - WhatsApp Channel: `dealdak-wa-21`
 - YouTube (`@dealdak`): `dealdak-yt-21`
+
+## Homepage Categories (use these in `category`)
+- `Healthy Body` (fitness, nutrition, wellness, personal care)
+- `Healthy Mind` (books, focus, meditation, sleep, learning)
+- `Tech & Audio` (earbuds, headphones, speakers, TV & streaming, gadgets)
+- `Mobiles & Accessories` (phones, chargers, power banks, cases)
+- `Home & Kitchen` (appliances, kitchenware, home essentials)
+- `Everyday Essentials` (daily-use picks, office, travel, lifestyle)
