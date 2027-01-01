@@ -35,6 +35,15 @@
         "facebook": "ok"
       },
       "minutes_late": 94
+    },
+    "2027-01-01-night": {
+      "at": "2027-01-01T21:37:52.315560+05:30",
+      "count": 5,
+      "results": {
+        "telegram": "ok",
+        "facebook": "ok"
+      },
+      "minutes_late": 67
     }
   },
   "items": {
@@ -56,7 +65,12 @@
     "2027-01-01-lunch-go24-pexpo-fererro-thermosteel-water-bottle-1l": "2027-01-01T14:04:08.674629+05:30",
     "2027-01-01-lunch-portronics-key2-combo-wireless-keyboard-mouse": "2027-01-01T14:04:08.674629+05:30",
     "2027-01-01-lunch-ambrane-stylo-n20-20000mah-22-5w-power-bank": "2027-01-01T14:04:08.674629+05:30",
-    "2027-01-01-lunch-american-tourister-ivy-nxt-55cm-cabin-trolley": "2027-01-01T14:04:08.674629+05:30"
+    "2027-01-01-lunch-american-tourister-ivy-nxt-55cm-cabin-trolley": "2027-01-01T14:04:08.674629+05:30",
+    "2027-01-01-night-lauret-blanc-2027-life-planner-diary": "2027-01-01T21:37:52.315560+05:30",
+    "2027-01-01-night-boldfit-digital-body-weighing-scale": "2027-01-01T21:37:52.315560+05:30",
+    "2027-01-01-night-boat-nirvana-ion-tws-earbuds": "2027-01-01T21:37:52.315560+05:30",
+    "2027-01-01-night-ibell-crustof20-auto-pop-up-bread-toaster": "2027-01-01T21:37:52.315560+05:30",
+    "2027-01-01-night-hammonds-flycatcher-genuine-leather-wallet": "2027-01-01T21:37:52.315560+05:30"
   },
   "alerts": {
     "empty-2026-12-30-lunch": "2026-12-30T13:32:09.654545+05:30",
