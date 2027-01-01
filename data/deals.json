@@ -117,7 +117,7 @@
       ],
       "date": "2027-01-01",
       "slot": "morning",
-      "checked_at": "2026-12-31T21:41:00+05:30",
+      "checked_at": "2027-01-01T07:46+05:30",
       "id": "2027-01-01-morning-doodle-productivity-planner-2027-kit"
     },
     {
@@ -138,7 +138,7 @@
       ],
       "date": "2027-01-01",
       "slot": "morning",
-      "checked_at": "2026-12-31T21:41:00+05:30",
+      "checked_at": "2027-01-01T07:46+05:30",
       "id": "2027-01-01-morning-havells-bt4001-7-in-1-beard-hair-trimmer"
     },
     {
@@ -146,9 +146,9 @@
       "spec": "Carbon Black, IPX5, Type-C, 8H Playtime",
       "store": "Amazon",
       "category": "Tech & Audio",
-      "price": 1449,
+      "price": 1499,
       "mrp": 4990,
-      "verdict": "71% off on Amazon's Choice 16W TWS Bluetooth speaker (4.2★ across 5,180 ratings) with IPX5 splash resistance.",
+      "verdict": "70% off on Amazon's Choice 16W TWS Bluetooth speaker (4.2★ across 5,180 ratings) with IPX5 splash resistance.",
       "link": "https://www.amazon.in/dp/B0H4VRBSFK?tag=dealdak-21",
       "image": "https://m.media-amazon.com/images/I/81ImsJlAZDL._SL1500_.jpg",
       "kind": "deal",
@@ -159,7 +159,7 @@
       ],
       "date": "2027-01-01",
       "slot": "morning",
-      "checked_at": "2026-12-31T21:41:00+05:30",
+      "checked_at": "2027-01-01T07:46+05:30",
       "id": "2027-01-01-morning-boat-stone-350-pro-plus-16w-bluetooth-speaker"
     },
     {
@@ -180,7 +180,7 @@
       ],
       "date": "2027-01-01",
       "slot": "morning",
-      "checked_at": "2026-12-31T21:41:00+05:30",
+      "checked_at": "2027-01-01T07:46+05:30",
       "id": "2027-01-01-morning-anker-zolo-10-000mah-22-5w-power-bank"
     },
     {
@@ -188,9 +188,9 @@
       "spec": "Black, Fits 17\" Laptop, 2 Compartments",
       "store": "Amazon",
       "category": "Everyday Essentials",
-      "price": 1199,
+      "price": 999,
       "mrp": 2500,
-      "verdict": "52% off on 28L office & college backpack (4.3★ across 13.6K+ ratings, 2K+ bought last month) with 1-year global warranty.",
+      "verdict": "60% off on 28L office & college backpack (4.3★ across 13.6K+ ratings, 2K+ bought last month) with 1-year global warranty.",
       "link": "https://www.amazon.in/dp/B0BTD4S4XF?tag=dealdak-21",
       "image": "https://m.media-amazon.com/images/I/51yfw2JIxwL._SL1080_.jpg",
       "kind": "deal",
@@ -201,8 +201,173 @@
       ],
       "date": "2027-01-01",
       "slot": "morning",
-      "checked_at": "2026-12-31T21:41:00+05:30",
+      "checked_at": "2027-01-01T07:46+05:30",
       "id": "2027-01-01-morning-american-tourister-valex-28l-laptop-backpack"
+    },
+    {
+      "name": "KENT Classic Hot Air Fryer 4L",
+      "spec": "1300W, Black, Auto Cut-Off, 1-Yr Warranty",
+      "store": "Amazon",
+      "category": "Home & Kitchen",
+      "price": 2999,
+      "mrp": 8000,
+      "verdict": "63% off on Amazon's Choice 4L air fryer (4.1★ across 1,927 ratings, 2K+ bought last month) — cooks with up to 80% less oil.",
+      "link": "https://www.amazon.in/dp/B09G75BMW4?tag=dealdak-21",
+      "image": "https://m.media-amazon.com/images/I/71kd4juL2zL._SL1500_.jpg",
+      "kind": "deal",
+      "tags": [
+        "#HappyNewYear",
+        "#NewYear2027",
+        "#KENT"
+      ],
+      "date": "2027-01-01",
+      "slot": "morning",
+      "checked_at": "2027-01-01T07:46+05:30",
+      "id": "2027-01-01-morning-kent-classic-hot-air-fryer-4l"
+    },
+    {
+      "name": "Lifetrons Slinky Lite Smart Body Fat Scale",
+      "spec": "Black, 13 Body Metrics, Bluetooth App, 180kg",
+      "store": "Amazon",
+      "category": "Healthy Body",
+      "price": 1338,
+      "mrp": 3099,
+      "verdict": "57% off on Amazon's Choice smart BMI & body fat scale (4.4★ across 690 ratings) — tracks 13 fitness metrics for 2027 goals.",
+      "link": "https://www.amazon.in/dp/B088KNPL44?tag=dealdak-21",
+      "image": "https://m.media-amazon.com/images/I/512lv1VnVSL._SL1254_.jpg",
+      "kind": "deal",
+      "tags": [
+        "#HappyNewYear",
+        "#NewYear2027",
+        "#Fitness2027"
+      ],
+      "date": "2027-01-01",
+      "slot": "morning",
+      "checked_at": "2027-01-01T07:46+05:30",
+      "id": "2027-01-01-morning-lifetrons-slinky-lite-smart-body-fat-scale"
+    },
+    {
+      "name": "Belkin USB-C to USB-C Braided Cable (1M)",
+      "spec": "White, Apple Certified, 2-Yr Warranty",
+      "store": "Amazon",
+      "category": "Mobiles & Accessories",
+      "price": 799,
+      "mrp": 1399,
+      "verdict": "43% off on Amazon's Choice braided Type-C fast charging cable (4.4★ across 955 ratings, 1K+ bought last month) with 2-year warranty.",
+      "link": "https://www.amazon.in/dp/B0F9FLKHKK?tag=dealdak-21",
+      "image": "https://m.media-amazon.com/images/I/51B2J32Ro9L._SL1500_.jpg",
+      "kind": "deal",
+      "tags": [
+        "#NewYear2027",
+        "#Belkin"
+      ],
+      "date": "2027-01-01",
+      "slot": "morning",
+      "checked_at": "2027-01-01T07:46+05:30",
+      "id": "2027-01-01-morning-belkin-usb-c-to-usb-c-braided-cable-1m"
+    },
+    {
+      "name": "NEORAH A6 Daily Dated Planner 2027 ACCOMPLISH",
+      "spec": "Rhubarb, 512 Pages, Hardcover, Hourly + Habit Tracker",
+      "store": "Amazon",
+      "category": "Healthy Mind",
+      "price": 799,
+      "mrp": 999,
+      "verdict": "20% off Limited Time Deal (4.7★ across 677 ratings) — 512-page dated 2027 daily diary with hourly schedule, budget & habit tracker.",
+      "link": "https://www.amazon.in/dp/B0CLJ9Q6TD?tag=dealdak-21",
+      "image": "https://m.media-amazon.com/images/I/81UiFVnEtSL._SL1500_.jpg",
+      "kind": "deal",
+      "event": "Aaj New Year 2027 hai!",
+      "tags": [
+        "#HappyNewYear",
+        "#NewYear2027",
+        "#2027",
+        "#Neorah"
+      ],
+      "date": "2027-01-01",
+      "slot": "lunch",
+      "checked_at": "2027-01-01T07:46+05:30",
+      "id": "2027-01-01-lunch-neorah-a6-daily-dated-planner-2027-accomplish"
+    },
+    {
+      "name": "Go24 pexpo Fererro Thermosteel Water Bottle 1L",
+      "spec": "Military Green, 3-Layer Vacuum Insulated, ISI Certified",
+      "store": "Amazon",
+      "category": "Home & Kitchen",
+      "price": 807,
+      "mrp": 1249,
+      "verdict": "35% off on Amazon's Choice 1L hot & cold steel flask (4.3★ across 1,067 ratings, 1K+ bought last month) — leakproof & ISI certified.",
+      "link": "https://www.amazon.in/dp/B0CLYLYC7K?tag=dealdak-21",
+      "image": "https://m.media-amazon.com/images/I/71R7pxa9EZL._SL1254_.jpg",
+      "kind": "deal",
+      "tags": [
+        "#NewYear2027",
+        "#Pexpo"
+      ],
+      "date": "2027-01-01",
+      "slot": "lunch",
+      "checked_at": "2027-01-01T07:46+05:30",
+      "id": "2027-01-01-lunch-go24-pexpo-fererro-thermosteel-water-bottle-1l"
+    },
+    {
+      "name": "Portronics Key2 Combo Wireless Keyboard & Mouse",
+      "spec": "Grey, 2.4GHz USB Receiver, Silent Keys, 1200 DPI",
+      "store": "Amazon",
+      "category": "Tech & Audio",
+      "price": 949,
+      "mrp": 1499,
+      "verdict": "37% off on Amazon's Choice wireless keyboard & mouse combo (4.0★ across 16.5K+ ratings, 1K+ bought last month) — clean WFH upgrade.",
+      "link": "https://www.amazon.in/dp/B0BHYJ8CVF?tag=dealdak-21",
+      "image": "https://m.media-amazon.com/images/I/51a3BY9Gv+L._SL1200_.jpg",
+      "kind": "deal",
+      "tags": [
+        "#NewYear2027",
+        "#Portronics"
+      ],
+      "date": "2027-01-01",
+      "slot": "lunch",
+      "checked_at": "2027-01-01T07:46+05:30",
+      "id": "2027-01-01-lunch-portronics-key2-combo-wireless-keyboard-mouse"
+    },
+    {
+      "name": "Ambrane Stylo N20 20000mAh 22.5W Power Bank",
+      "spec": "Purple, Built-in Type-C Cable, PD + QC Fast Charging",
+      "store": "Amazon",
+      "category": "Mobiles & Accessories",
+      "price": 1899,
+      "mrp": 2799,
+      "verdict": "32% off on Amazon's Choice 20,000mAh 22.5W power bank (4.2★ across 1,182 ratings, 1K+ bought last month) with built-in Type-C cable.",
+      "link": "https://www.amazon.in/dp/B0DZHF6N9Q?tag=dealdak-21",
+      "image": "https://m.media-amazon.com/images/I/8169fyLD3vL._SL1500_.jpg",
+      "kind": "deal",
+      "tags": [
+        "#NewYear2027",
+        "#Ambrane"
+      ],
+      "date": "2027-01-01",
+      "slot": "lunch",
+      "checked_at": "2027-01-01T07:46+05:30",
+      "id": "2027-01-01-lunch-ambrane-stylo-n20-20000mah-22-5w-power-bank"
+    },
+    {
+      "name": "American Tourister Ivy NXT 55cm Cabin Trolley",
+      "spec": "Silver, Hard Case Polycarbonate, 4-Wheel, TSA Lock",
+      "store": "Amazon",
+      "category": "Everyday Essentials",
+      "price": 2899,
+      "mrp": 7190,
+      "verdict": "60% off on polycarbonate 55cm cabin luggage (4.1★ across 2,461 ratings) with 360° spinner wheels & TSA lock.",
+      "link": "https://www.amazon.in/dp/B0D62KP35W?tag=dealdak-21",
+      "image": "https://m.media-amazon.com/images/I/51j9ZgTrGkL._SL1080_.jpg",
+      "kind": "deal",
+      "tags": [
+        "#NewYear2027",
+        "#AmericanTourister"
+      ],
+      "date": "2027-01-01",
+      "slot": "lunch",
+      "checked_at": "2027-01-01T07:46+05:30",
+      "id": "2027-01-01-lunch-american-tourister-ivy-nxt-55cm-cabin-trolley"
     }
   ]
 }
