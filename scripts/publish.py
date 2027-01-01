@@ -135,6 +135,9 @@ CAT_TAGS = {
 
 def hashtags(items):
     tags = ["#DealDak", "#IndiaDeals"]
+    now = now_ist()
+    if (now.month == 12 and now.day == 31) or (now.month == 1 and now.day <= 2):
+        tags.append("#HappyNewYear")
     stores = {d.get("store", "").lower() for d in items}
     if any(s.startswith("amazon") for s in stores):
         tags.append("#AmazonDeals")
@@ -145,6 +148,8 @@ def hashtags(items):
             t = raw.strip()
             if t and not t.startswith("#"):
                 t = "#" + t
+            if t.lower().startswith("#newyear20"):
+                t = "#HappyNewYear"
             if t and t not in tags:
                 tags.append(t)
     for d in items:
