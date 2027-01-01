@@ -17,6 +17,15 @@
         "facebook": "ok"
       },
       "minutes_late": 85
+    },
+    "2027-01-01-morning": {
+      "at": "2027-01-01T08:50:53.547393+05:30",
+      "count": 8,
+      "results": {
+        "telegram": "ok",
+        "facebook": "ok"
+      },
+      "minutes_late": 80
     }
   },
   "items": {
@@ -25,7 +34,15 @@
     "2026-12-31-night-boldfit-anti-slip-eva-yoga-mat": "2026-12-31T21:55:05.818194+05:30",
     "2026-12-31-night-pigeon-amaze-plus-electric-kettle": "2026-12-31T21:55:05.818194+05:30",
     "2026-12-31-night-logitech-b170-wireless-usb-mouse": "2026-12-31T21:55:05.818194+05:30",
-    "2026-12-31-night-xiaomi-power-bank-4i-20000mah-33w": "2026-12-31T21:55:05.818194+05:30"
+    "2026-12-31-night-xiaomi-power-bank-4i-20000mah-33w": "2026-12-31T21:55:05.818194+05:30",
+    "2027-01-01-morning-doodle-productivity-planner-2027-kit": "2027-01-01T08:50:53.547393+05:30",
+    "2027-01-01-morning-havells-bt4001-7-in-1-beard-hair-trimmer": "2027-01-01T08:50:53.547393+05:30",
+    "2027-01-01-morning-boat-stone-350-pro-plus-16w-bluetooth-speaker": "2027-01-01T08:50:53.547393+05:30",
+    "2027-01-01-morning-anker-zolo-10-000mah-22-5w-power-bank": "2027-01-01T08:50:53.547393+05:30",
+    "2027-01-01-morning-american-tourister-valex-28l-laptop-backpack": "2027-01-01T08:50:53.547393+05:30",
+    "2027-01-01-morning-kent-classic-hot-air-fryer-4l": "2027-01-01T08:50:53.547393+05:30",
+    "2027-01-01-morning-lifetrons-slinky-lite-smart-body-fat-scale": "2027-01-01T08:50:53.547393+05:30",
+    "2027-01-01-morning-belkin-usb-c-to-usb-c-braided-cable-1m": "2027-01-01T08:50:53.547393+05:30"
   },
   "alerts": {
     "empty-2026-12-30-lunch": "2026-12-30T13:32:09.654545+05:30",
