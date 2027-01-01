@@ -134,7 +134,8 @@ def card(d, now, old=False):
     kind_pill = {"pick": "🎁 Occasion pick", "reminder": "🔁 Still on"}.get(kind, "")
     meta = [f'<span class="pill {e(store.lower())}">{e(store)}</span>']
     if d.get("category"):
-        meta.append(f'<span class="pill cat">{e(d["category"])}</span>')
+        c_name = d["category"].strip()
+        meta.append(f'<a class="pill cat" href="/category/{cat_slug(c_name)}/">{e(c_name)}</a>')
     if kind_pill:
         meta.append(f'<span class="pill kind">{kind_pill}</span>')
     if d.get("event"):
@@ -218,47 +219,32 @@ def build(preview=False):
         if c not in cat_list:
             cat_list.append(c)
 
-    cat_buttons = [f'<button type="button" class="cat-btn" data-filter="all" aria-pressed="true">All<span class="cnt">({len(recent)})</span></button>']
-    for c in cat_list:
-        cnt = cat_counts.get(c, 0)
-        badge = f'<span class="cnt">({cnt})</span>' if cnt else ""
-        cat_buttons.append(f'<button type="button" class="cat-btn" data-filter="{e(c)}" aria-pressed="false">{e(c)}{badge}</button>')
-    cat_bar = f'<div class="cats" role="group" aria-label="Filter deals by category">{"".join(cat_buttons)}</div>'
+    def render_cat_bar(active_cat=None):
+        btns = [
+            f'<a class="cat-btn" href="/"'
+            + (' aria-current="page"' if active_cat is None else "")
+            + f'>All<span class="cnt">({len(recent)})</span></a>'
+        ]
+        for c in cat_list:
+            cnt = cat_counts.get(c, 0)
+            badge = f'<span class="cnt">({cnt})</span>' if cnt else ""
+            cur = ' aria-current="page"' if active_cat == c else ""
+            btns.append(f'<a class="cat-btn" href="/category/{cat_slug(c)}/"{cur}>{e(c)}{badge}</a>')
+        return f'<nav class="cats" aria-label="Browse deals by category">{"".join(btns)}</nav>'
+
+    cat_bar = render_cat_bar(active_cat=None)
 
     if recent:
         deals_html = (
             '<div class="grid" id="deals-grid">'
             + "".join(card(d, now, old=False) for d in recent)
             + '</div>'
-            + '<div class="empty" id="cat-empty" hidden>No deals in this category yet — check back soon or tap <b>All</b> to see every deal.</div>'
         )
     else:
         deals_html = (
             '<div class="empty"><b>Fresh genuine deals land here every day.</b><br>'
             f'Get them the moment they drop on <a href="{CHANNELS["telegram"][1]}">Telegram</a>.</div>'
         )
-
-    filter_js = """<script>
-(function(){
-  var btns = document.querySelectorAll('.cat-btn');
-  var cards = document.querySelectorAll('#deals-grid .card');
-  var empty = document.getElementById('cat-empty');
-  if (!btns.length) return;
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var f = b.getAttribute('data-filter');
-      btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      var shown = 0;
-      cards.forEach(function(c){
-        var match = (f === 'all' || c.getAttribute('data-cat') === f);
-        c.hidden = !match;
-        if (match) shown++;
-      });
-      if (empty) empty.hidden = shown > 0;
-    });
-  });
-})();
-</script>"""
 
     home = f"""
 <div class="wrap">
@@ -272,7 +258,7 @@ def build(preview=False):
 </section>
 <section id="deals" aria-labelledby="h-deals">
 <h2 id="h-deals">Latest <span class="hl">deals</span></h2>
-<p class="sub">Verified Amazon.in price drops, newest first. Filter by category or tap any deal for details.</p>
+<p class="sub">Verified Amazon.in price drops, newest first. Tap any category or deal title to explore.</p>
 {cat_bar}
 {deals_html}
 </section>
@@ -286,8 +272,7 @@ def build(preview=False):
 </div>
 </section>
 {join_block()}
-</div>
-{filter_js}"""
+</div>"""
     home_ld = [
         {
             "@context": "https://schema.org",
@@ -309,17 +294,11 @@ def build(preview=False):
         sitemap_urls.append(c_path)
         c_items = [d for d in recent if (d.get("category") or "").strip() == c]
         c_cards = "".join(card(d, now, old=False) for d in c_items)
-        nav_pills = "".join(
-            f'<a href="/category/{cat_slug(x)}/"'
-            + (' style="background:var(--navy);color:#fff"' if x == c else "")
-            + f'>{e(x)}</a>'
-            for x in cat_list
-        )
         c_body = f"""<div class="wrap"><section>
 <p class="crumb"><a href="/">Home</a> › {e(c)}</p>
 <h2>Best Amazon India <span class="hl">{e(c)}</span> Deals</h2>
 <p class="sub">Handpicked {e(c)} deals on Amazon.in, verified daily. Prices shown are at time of post and may change.</p>
-<div class="cat-links" style="margin-bottom:18px">{nav_pills}</div>
+{render_cat_bar(active_cat=c)}
 {('<div class="grid">' + c_cards + '</div>') if c_cards else '<div class="empty">Fresh ' + e(c) + ' deals land here soon — check <a href="/">all latest deals</a>.</div>'}
 </section>{join_block()}</div>"""
         page(c_path,
@@ -352,7 +331,7 @@ def build(preview=False):
 <div>
 <div class="meta">
 <span class="pill {e(d.get('store','').lower())}">{e(d.get('store','Amazon'))}</span>
-<span class="pill cat">{e(cat)}</span>
+<a class="pill cat" href="/category/{c_slug}/">{e(cat)}</a>
 {f'<span class="pill kind">🎉 {e(d["event"])}</span>' if d.get("event") else ''}
 </div>
 <h1>{e(d['name'])}</h1>
